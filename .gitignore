@@ -2,3 +2,4 @@ _site/
 node_modules/
 alat/node_modules/
 alat/peta.json
+alat/__pycache__/
