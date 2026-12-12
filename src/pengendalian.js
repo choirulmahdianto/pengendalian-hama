@@ -221,6 +221,17 @@ function bind(){
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#ph-pop').style.display='none'});
   window.addEventListener('hashchange',route);
+  window.addEventListener('popstate',route);
+  /* tema blog menangkap klik tautan #... untuk gulir halus, jadi profil tidak terbuka; tangani lebih dulu di sini */
+  window.addEventListener('click',e=>{
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank')return;
+    if(a.hostname!==location.hostname||a.pathname!==location.pathname||a.hash.length<2)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    if(a.search&&a.search!==location.search){location.assign(a.href);return}
+    if(location.hash!==a.hash)history.pushState(null,'',location.pathname+location.search+a.hash);
+    route();
+  },true);
 }
 {const p=document.createElement('div');p.id='ph-pop';p.setAttribute('role','dialog');document.body.appendChild(p)}
 load().then(d=>{D=d;prep();$('#ph-hm').innerHTML=mapSvg('hms');$('#ph-load').remove();bind();
