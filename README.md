@@ -4,7 +4,7 @@ Basis data pencarian cara pengendalian hama berbahasa Indonesia, disusun oleh **
 
 Isinya:
 
-- **30 profil hama utama** dari artikel label *Profil Hama*, masing-masing dengan cara pengendalian per kategori (regulasi & karantina, pemantauan & ambang, kultur teknis, fisik & mekanis, hayati, varietas tahan, semiokimia & perangkap, kimiawi) dan rujukan ilmiah.
+- **140 profil hama utama Indonesia**: 30 dari artikel label *Profil Hama* (`data/hama.js`) dan 110 tambahan (`data/hama-tambahan.js`) untuk padi, palawija, sayuran, buah, perkebunan, kehutanan, gudang, dan kesehatan, masing-masing dengan cara pengendalian per kategori (regulasi & karantina, pemantauan & ambang, kultur teknis, fisik & mekanis, hayati, varietas tahan, semiokimia & perangkap, kimiawi) dan rujukan ilmiah.
 - **854 OPTK** (Keputusan Kepala Badan Karantina Indonesia No. 571 Tahun 2025, dari repo `optk-indonesia`) dengan prinsip pengendalian umum per golongan.
 - Istilah yang ada di **Kamus Istilah Serangga** otomatis bergaris titik dan menampilkan definisinya.
 - **Peta dunia** per negara: hitungan catatan GBIF untuk profil hama, dan daerah sebar untuk OPTK. Nama yang belum ada di data dapat dicari langsung ke API GBIF.

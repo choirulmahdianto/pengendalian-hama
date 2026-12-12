@@ -22,6 +22,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      - run: node alat/gbif_isi.js
+        continue-on-error: true
       - run: node build.js
       - uses: actions/upload-pages-artifact@v4
         with:

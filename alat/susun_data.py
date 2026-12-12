@@ -1,4 +1,4 @@
-# Susun data/data.json dari data/hama.js, data/golongan.js, data/gbif.txt, repo optk-indonesia, dan repo kamus-serangga.
+# Susun data/data.json dari data/hama.js, data/hama-tambahan.js, data/peta-hama.txt, data/golongan.js, data/gbif.txt, repo optk-indonesia, dan repo kamus-serangga.
 # Jalankan dari folder repo: node alat/peta.js && python3 alat/susun_data.py
 import json,re,sys,subprocess,unicodedata
 import os
@@ -6,7 +6,13 @@ A=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(A)
 sys.path.insert(0,A)
 from negara import codes,NM
 OPTK=os.environ.get('OPTK_REPO','../optk-indonesia');KAMUS=os.environ.get('KAMUS_REPO','../kamus-serangga')
-hama=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require("'+R+'/data/hama.js")))']))
+hama=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require("'+R+'/data/hama.js").concat(require("'+R+'/data/hama-tambahan.js"))))']))
+# spesies hama yang juga ada di Peta Serangga beranda (nama ilmiah profil|nama di peta)
+peta={}
+for line in open(R+'/data/peta-hama.txt'):
+  line=line.strip()
+  if line and not line.startswith('#'):
+    a,b=(line.split('|')+[line])[:2]; peta[a]=b
 gol=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require("'+R+'/data/golongan.js")))']))
 # GBIF
 gb={}
@@ -20,7 +26,8 @@ for h in hama:
   key=h['s'] if h['s'] in gb else alias.get(h['s'])
   if key not in gb: print('no gbif',h['s'])
   h['gb']=gb.get(key)
-  h['gq']=key
+  h['gq']=key or h['s']
+  if h['s'] in peta: h['pt']=peta[h['s']]
 # OPTK
 d=[]
 for i in range(1,6): d+=json.load(open(f'{OPTK}/data/optk-{i}.json'))

@@ -4,6 +4,7 @@
 const KAT=[['reg','Regulasi & karantina'],['pan','Pemantauan & ambang'],['kul','Kultur teknis'],['fis','Fisik & mekanis'],['hay','Hayati'],['var','Varietas tahan'],['sem','Semiokimia & perangkap'],['kim','Kimiawi']];
 const KN=Object.fromEntries(KAT);
 const KAMUS='https://kamus.informasiserangga.com/istilah/';
+const BLOG='https://www.informasiserangga.com/';
 const OPTKPAGE='https://www.informasiserangga.com/p/basis-data-optk.html';
 const R=document.getElementById('pengendalian-hama');const BASE=(R.dataset.sumber||'https://pengendalian.informasiserangga.com/').replace(/\/?$/,'/');
 const $=s=>document.querySelector(s);
@@ -94,6 +95,23 @@ function link(txt,used){
 }
 function tabs(cats){return `<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="">Semua</button>`+cats.map(k=>`<button role="tab" aria-selected="false" data-t="${k}">${KN[k]}</button>`).join('')+'</div>'}
 function secs(c,used,extra){return KAT.filter(([k])=>c[k]).map(([k,l])=>`<div class="sec" data-k="${k}"><h3>${l}</h3><ul>${c[k].map(x=>`<li>${link(x,used)}</li>`).join('')}</ul>${k==='kim'?'<p class="warn">Gunakan hanya pestisida yang terdaftar untuk komoditas dan hama tersebut di negara Anda, dengan dosis dan cara sesuai label. Nomor golongan IRAC, FRAC, dan HRAC membantu pergiliran bahan aktif agar tidak cepat resisten.</p>':''}${extra&&extra[k]||''}</div>`).join('')}
+function gbTxt(gb){return `${gb.t.toLocaleString('id-ID')} catatan kejadian di GBIF dari ${Object.keys(gb.c).length} negara. Warna menunjukkan banyaknya catatan, bukan luas serangan.`}
+// Profil tanpa hitungan GBIF tersimpan: ambil langsung dari GBIF lalu simpan di memori halaman.
+async function gbifLive(h){
+  const t=$('#ph-gbt');
+  try{
+    const m=await (await fetch('https://api.gbif.org/v1/species/match?name='+encodeURIComponent(h.gq||h.s))).json();
+    if(!m.usageKey)throw 0;
+    const f=await (await fetch('https://api.gbif.org/v1/occurrence/search?taxonKey='+m.usageKey+'&facet=country&facetLimit=300&limit=0')).json();
+    const c={};for(const x of (f.facets[0]?.counts||[]))c[x.name]=x.count;
+    h.gb={t:f.count,c};
+    const it=items.find(i=>i.id===h.id);if(it)it.cc=new Set(Object.keys(c));
+    if(location.hash.slice(1)!==h.id)return;
+    t.innerHTML=gbTxt(h.gb)+' <span id="ph-off"></span>';
+    const off=shade($('#ph-dm'),c,'catatan',null);
+    if(off.length)$('#ph-off').textContent='Juga tercatat di wilayah kecil yang tidak tampak di peta: '+off.map(x=>D.cn[x]||x).join(', ')+'.';
+  }catch(e){if(t&&location.hash.slice(1)===h.id)t.firstChild.textContent='Data GBIF belum bisa diambil. '}
+}
 function renderP(h){
   const used=new Set();const c=h.c;
   const gb=h.gb;
@@ -104,10 +122,10 @@ function renderP(h){
   <p class="meta">${esc(h.o)}: ${esc(h.f)} · ${esc(h.en)}</p>
   <p class="lead">${link(h.r,used)}</p>
   <dl class="kv"><dt>Komoditas</dt><dd>${esc(h.kom.join(', '))}</dd><dt>Tipe kerusakan</dt><dd>${esc(h.t)}</dd></dl>
-  <div class="links"><a href="${esc(h.u)}">Baca artikel lengkap</a>${h.ks?`<a href="${KAMUS}${esc(h.ks)}/">Lihat di kamus</a>`:''}${gb?`<a href="https://www.gbif.org/species/search?q=${encodeURIComponent(h.gq)}">Data GBIF</a>`:''}</div>
+  <div class="links">${h.u?`<a href="${esc(h.u)}">Baca artikel lengkap</a>`:`<a href="${BLOG}search?q=${encodeURIComponent(h.s.replace(' spp.',''))}">Cari artikel di blog</a>`}${h.pt?`<a href="${BLOG}#peta=${encodeURIComponent(h.pt)}">Lihat di Peta Serangga</a>`:''}${h.ks?`<a href="${KAMUS}${esc(h.ks)}/">Lihat di kamus</a>`:''}${gb?`<a href="https://www.gbif.org/species/search?q=${encodeURIComponent(h.gq)}">Data GBIF</a>`:''}</div>
   </div><div>
   <div class="mapbox" id="ph-dm">${mapSvg('dms')}</div>
-  <p class="small">${gb?`${gb.t.toLocaleString('id-ID')} catatan kejadian di GBIF dari ${Object.keys(gb.c).length} negara. Warna menunjukkan banyaknya catatan, bukan luas serangan.`:'Belum ada data GBIF.'} <span id="ph-off"></span></p>
+  <p class="small" id="ph-gbt">${gb?gbTxt(gb):'Mengambil data GBIF…'} <span id="ph-off"></span></p>
   </div></div>
   ${tabs(KAT.map(x=>x[0]).filter(k=>c[k]))}
   <div id="ph-secs">${secs(c,used)}</div>
@@ -143,6 +161,7 @@ function route(){
   const off=shade($('#ph-dm'),vals,it.type==='p'?'catatan':'disebut',null);
   if(it.type!=='p'){$('#ph-dm .legend').innerHTML='<span><i style="background:'+SH[4]+'"></i>Disebut sebagai daerah sebar</span>'}
   if(off.length)$('#ph-off').textContent='Juga tercatat di wilayah kecil yang tidak tampak di peta: '+off.map(c=>D.cn[c]||c).join(', ')+'.';
+  if(it.type==='p'&&!it.h.gb)gbifLive(it.h);
   R.scrollIntoView();
 }
 // ---------- events ----------

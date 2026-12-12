@@ -11,9 +11,11 @@ const D = JSON.parse(fs.readFileSync('data/data.json', 'utf8'));
 const ids = new Set();
 for (const h of D.hama) {
   if (ids.has(h.id)) galat.push(`hama ${h.id}: id ganda`); ids.add(h.id);
-  for (const k of ['id', 'n', 's', 'o', 'f', 'u', 'r']) if (!h[k]) galat.push(`hama ${h.id}: kolom ${k} kosong`);
+  for (const k of ['id', 'n', 's', 'o', 'f', 'r', 'g', 't', 'peran']) if (!h[k]) galat.push(`hama ${h.id}: kolom ${k} kosong`);
   for (const k of Object.keys(h.c)) if (!KAT.includes(k)) galat.push(`hama ${h.id}: kategori ${k} tidak dikenal`);
   if (!h.p || !h.p.length) galat.push(`hama ${h.id}: tanpa rujukan`);
+  if (!h.kom || !h.kom.length) galat.push(`hama ${h.id}: tanpa komoditas`);
+  if (h.u && !/^https:\/\/www\.informasiserangga\.com\//.test(h.u)) galat.push(`hama ${h.id}: tautan artikel bukan ke blog`);
   if (h.c.kim && !h.c.kim.length) galat.push(`hama ${h.id}: kategori kimia kosong`);
 }
 if (D.optk.length !== 854) galat.push(`jumlah OPTK ${D.optk.length}, seharusnya 854`);
