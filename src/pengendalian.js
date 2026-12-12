@@ -175,5 +175,7 @@ function bind(){
   window.addEventListener('hashchange',route);
 }
 {const p=document.createElement('div');p.id='ph-pop';p.setAttribute('role','dialog');document.body.appendChild(p)}
-load().then(d=>{D=d;prep();$('#ph-hm').innerHTML=mapSvg('hms');$('#ph-load').remove();bind();route()}).catch(e=>{$('#ph-load').textContent='Data gagal dimuat. Muat ulang halaman.'});
+load().then(d=>{D=d;prep();$('#ph-hm').innerHTML=mapSvg('hms');$('#ph-load').remove();bind();
+  {const q=new URLSearchParams(location.search).get('cari');if(q){st.q=q.trim().slice(0,100);$('#ph-q').value=st.q}}
+  route()}).catch(e=>{$('#ph-load').textContent='Data gagal dimuat. Muat ulang halaman.'});
 })();
