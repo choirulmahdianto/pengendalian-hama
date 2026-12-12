@@ -112,6 +112,34 @@ async function gbifLive(h){
     if(off.length)$('#ph-off').textContent='Juga tercatat di wilayah kecil yang tidak tampak di peta: '+off.map(x=>D.cn[x]||x).join(', ')+'.';
   }catch(e){if(t&&location.hash.slice(1)===h.id)t.firstChild.textContent='Data GBIF belum bisa diambil. '}
 }
+/* topik artikel di blog: label Blogger yang cocok dengan komoditas, tipe, dan ordo profil */
+const LBL=[
+ [/^padi$|gabah/i,['Hama Padi','Padi']],
+ [/^jagung$|sorgum/i,['Hama Jagung','Jagung']],
+ [/kedelai|kacang tanah|kacang hijau|kacang-kacangan|ubi kayu|singkong|ubi jalar|talas/i,['Hama Palawija']],
+ [/ubi jalar/i,['Ubi Jalar']],
+ [/cabai|tomat|kubis|\bsawi\b|kentang|bawang|terung|mentimun|sayuran|brokoli|buncis|kembang kol|seledri|lobak|labu|pare|kangkung|paprika|kacang panjang/i,['Hama Sayuran']],
+ [/cabai/i,['Cabai']],[/tomat/i,['Tomat']],[/^bawang$/i,['Bawang Merah']],
+ [/jeruk|mangga|pepaya|pisang|melon|semangka|jambu biji|jambu air|^jambu$|belimbing|durian|nanas|salak|alpukat|stroberi|nangka|cempedak|sukun/i,['Hama Buah']],
+ [/pisang/i,['Pisang']],
+ [/kopi/i,['Hama Kopi','Kopi']],[/kakao/i,['Hama Kakao','Kakao']],
+ [/kelapa|tebu|^teh$|tembakau|lada|karet|kapas|cengkeh|jambu mete|kina|abaka|jarak pagar|jahe|kapulaga|vanili/i,['Hama Perkebunan','Perkebunan & Kehutanan']],
+ [/^kelapa$/i,['Kelapa']],[/tebu/i,['Tebu']],[/^teh$/i,['teh']],[/tembakau/i,['Tembakau']],[/cengkeh/i,['Cengkeh']],[/vanili/i,['Vanili']],
+ [/jati|sengon|mahoni|tanaman berkayu|eucalyptus/i,['Hama Kehutanan','Perkebunan & Kehutanan']],
+ [/beras|gabah|tepung|gudang/i,['Hama Gudang']],
+ [/kesehatan|permukiman|rumah sakit/i,['Serangga Kesehatan']]
+];
+const ORDO=['Hemiptera','Lepidoptera','Coleoptera','Diptera','Blattodea','Thysanoptera'];
+function topik(h){
+  const out=[];const add=l=>{if(!out.includes(l))out.push(l)};
+  add('Profil Hama');
+  for(const k of h.kom)for(const [re,ls] of LBL)if(re.test(k))ls.forEach(add);
+  if(h.t==='hama gudang')add('Hama Gudang');
+  if(h.t==='vektor'){add('Serangga Kesehatan');add('Serangga Vektor')}
+  if(/Tephritidae/.test(h.f))add('Lalat Buah');
+  if(ORDO.includes(h.o))add(h.o);
+  return `<p class="topik"><span>Artikel blog per topik:</span>${out.slice(0,7).map(l=>`<a href="${BLOG}search/label/${encodeURIComponent(l)}">${esc(l.charAt(0).toUpperCase()+l.slice(1))}</a>`).join('')}</p>`;
+}
 function renderP(h){
   const used=new Set();const c=h.c;
   const gb=h.gb;
@@ -123,6 +151,7 @@ function renderP(h){
   <p class="lead">${link(h.r,used)}</p>
   <dl class="kv"><dt>Komoditas</dt><dd>${esc(h.kom.join(', '))}</dd><dt>Tipe kerusakan</dt><dd>${esc(h.t)}</dd></dl>
   <div class="links">${h.u?`<a href="${esc(h.u)}">Baca artikel lengkap</a>`:`<a href="${BLOG}search?q=${encodeURIComponent(h.s.replace(' spp.',''))}">Cari artikel di blog</a>`}${h.pt?`<a href="${BLOG}#peta=${encodeURIComponent(h.pt)}">Lihat di Peta Serangga</a>`:''}${h.ks?`<a href="${KAMUS}${esc(h.ks)}/">Lihat di kamus</a>`:''}${gb?`<a href="https://www.gbif.org/species/search?q=${encodeURIComponent(h.gq)}">Data GBIF</a>`:''}</div>
+  ${topik(h)}
   </div><div>
   <div class="mapbox" id="ph-dm">${mapSvg('dms')}</div>
   <p class="small" id="ph-gbt">${gb?gbTxt(gb):'Mengambil data GBIF…'} <span id="ph-off"></span></p>
