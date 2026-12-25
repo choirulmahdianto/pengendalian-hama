@@ -65,13 +65,13 @@ module.exports = [
  u:B+'penggerek-buah-kopi-hypothenemus-hampei.html',
  r:'Kumbang betina menggerek buah kopi dan berkembang biak di dalam biji, sehingga mutu dan bobot biji turun. Telah menyebar ke hampir semua negara penghasil kopi.',
  c:{
-  kul:['Petik buah masak secara teratur (petik bubuk), pungut buah jatuh (lelesan), dan habiskan sisa buah di pohon setelah panen (rampasan).','Kebun berpenaung yang beragam mendukung semut dan burung pemangsa.'],
-  fis:['Keringkan buah hasil panen dengan baik agar hama di dalamnya mati sebelum disimpan.'],
-  hay:['Cendawan Beauveria bassiana disemprotkan saat betina berpindah ke buah baru.','Parasitoid Bethylidae Cephalonomia stephanoderis dan Prorops nasuta, serta parasitoid dewasa Phymastichus coffea.'],
-  sem:['Perangkap berisi atraktan campuran etanol dan metanol untuk menangkap betina yang mencari buah baru.'],
-  kim:['Insektisida jarang efektif karena hama berada di dalam buah; bila dipakai, waktunya disesuaikan dengan saat betina berpindah ke buah baru.']
+  kul:["Petik buah masak secara teratur (petik bubuk), pungut buah jatuh (lelesan), dan habiskan sisa buah di pohon setelah panen (rampasan).", "Kebun berpenaung yang beragam mendukung semut dan burung pemangsa.", "Pemupukan teratur agar pembungaan serempak sehingga siklus hama terputus; pangkas kopi dan pohon penaung untuk menurunkan kelembapan (Harni dkk. 2015).", "Petik buah terserang 15–30 hari sebelum panen raya; buah jatuh dikubur, dikomposkan, atau dibakar (Harni dkk. 2015)."],
+  fis:["Keringkan buah hasil panen dengan baik agar hama di dalamnya mati sebelum disimpan."],
+  hay:["Cendawan Beauveria bassiana disemprotkan saat betina berpindah ke buah baru.", "Parasitoid Bethylidae Cephalonomia stephanoderis dan Prorops nasuta, serta parasitoid dewasa Phymastichus coffea.", "Pelepasan Cephalonomia stephanoderis di kebun Malang perlu diulang berkala; B. bassiana dapat diperbanyak, dan buah terserang dicampur cendawan semalam agar kumbang yang keluar membawa spora ke kebun (Harni dkk. 2015)."],
+  sem:["Perangkap berisi atraktan campuran etanol dan metanol untuk menangkap betina yang mencari buah baru.", "Perangkap buatan dari botol air mineral yang dicat merah dengan atraktan berbahan etanol (Harni dkk. 2015)."],
+  kim:["Insektisida jarang efektif karena hama berada di dalam buah; bila dipakai, waktunya disesuaikan dengan saat betina berpindah ke buah baru.", "Insektisida nabati (mimba, Tephrosia, akar tuba, tembakau, babadotan): rendam 50–100 g bahan dalam 1 l air selama 48 jam, encerkan 10 kali dengan sedikit deterjen, lalu semprotkan ke tandan buah (Harni dkk. 2015)."]
  },
- p:['Vega, F.E. et al. (2009). The coffee berry borer, Hypothenemus hampei: a short review, with recent findings and future research directions. Terrestrial Arthropod Reviews 2: 129–147. https://doi.org/10.1163/187498209X12525675906031','Johnson, M.A. et al. (2020). Coffee berry borer, a global pest of coffee. Insects 11(12): 882. https://doi.org/10.3390/insects11120882','Damon, A. (2000). A review of the biology and control of the coffee berry borer. Bulletin of Entomological Research 90: 453–465.','Moreno-Ramirez, N. et al. (2024). Ecology and management of the coffee berry borer: the potential of biological control. BioControl. https://doi.org/10.1007/s10526-024-10253-6']
+ p:["Vega, F.E. et al. (2009). The coffee berry borer, Hypothenemus hampei: a short review, with recent findings and future research directions. Terrestrial Arthropod Reviews 2: 129–147. https://doi.org/10.1163/187498209X12525675906031", "Johnson, M.A. et al. (2020). Coffee berry borer, a global pest of coffee. Insects 11(12): 882. https://doi.org/10.3390/insects11120882", "Damon, A. (2000). A review of the biology and control of the coffee berry borer. Bulletin of Entomological Research 90: 453–465.", "Moreno-Ramirez, N. et al. (2024). Ecology and management of the coffee berry borer: the potential of biological control. BioControl. https://doi.org/10.1007/s10526-024-10253-6", "Harni, R., Samsudin, Amaria, W., Indriati, G., Soesanthy, F., Khaerati, Taufiq, E., Hasibuan, A.M. & Hapsari, A.D. (2015). Teknologi Pengendalian Hama dan Penyakit Tanaman Kopi. IAARD Press, Badan Litbang Pertanian. ISBN 978-602-344-133-4. https://repository.pertanian.go.id/bitstreams/1a41d808-3997-4671-b574-df32765da108/download"]
 },
 {
  id:'scirpophaga-incertulas', n:'Penggerek batang padi kuning', en:'Yellow stem borer', s:'Scirpophaga incertulas', a:'(Walker, 1863)', o:'Lepidoptera', f:'Crambidae', g:'SERANGGA', t:'penggerek', kom:['Padi'], peran:'Hama',
@@ -227,28 +227,28 @@ module.exports = [
  u:B+'penggerek-buah-kakao-conopomorpha.html',
  r:'Larva menggerek kulit dan plasenta buah kakao sehingga biji melekat dan sulit dikeluarkan. Inang asli antara lain rambutan dan Sapindaceae lain.',
  c:{
-  kul:['Panen sering (setiap 1–2 minggu), pemangkasan tajuk, sanitasi, dan pemupukan berimbang (dikenal sebagai PsPSP).','Pengendalian berbasis kawasan yang dikoordinasikan antarpetani.'],
-  fis:['Kubur atau komposkan kulit buah hasil panen.','Selubungi buah muda dengan kantong plastik (sarungisasi) agar ngengat tidak bertelur.'],
-  hay:['Semut hitam Dolichoderus thoracicus yang dipelihara bersama kutu putih; cendawan Beauveria bassiana.'],
-  var:['Klon kakao yang lebih tahan.'],
-  sem:['Perangkap feromon seks untuk pemantauan dan tangkap massal (diuji di Sabah, Malaysia).'],
-  kim:['Pilihan terakhir pada buah muda sesuai label.']
+  kul:["Panen sering setiap 4–7 hari, disertai sanitasi buah terserang dan sisa panen yang dikubur (Ditjenbun 2019).", "Pangkas 3–4 kali setahun agar kebun tidak lembap dan cahaya masuk; pemupukan berimbang atau pupuk organik (Ditjenbun 2019). Rangkaian panen sering, pemangkasan, sanitasi, dan pemupukan dikenal sebagai PsPSP.", "Pengendalian berbasis kawasan yang dikoordinasikan antarpetani."],
+  fis:["Kubur atau komposkan kulit buah hasil panen.", "Selubungi buah muda dengan kantong plastik (sarungisasi) agar ngengat tidak bertelur."],
+  hay:["Semut hitam Dolichoderus thoracicus yang dipelihara bersama kutu putih; cendawan Beauveria bassiana.", "Buat sarang untuk memperbanyak semut hitam; infus akar dengan metabolit sekunder agens pengendali hayati (MS APH) (Ditjenbun 2019)."],
+  var:["Klon kakao yang lebih tahan.", "Sambung samping atau ganti tanaman dengan klon toleran PBK (Ditjenbun 2019)."],
+  sem:["Perangkap feromon seks untuk pemantauan dan tangkap massal (diuji di Sabah, Malaysia)."],
+  kim:["Insektisida hanya pilihan terakhir saat ledakan, diarahkan ke buah berukuran sekitar 8 cm dan cabang mendatar tempat ngengat hinggap (Ditjenbun 2019).", "Buku saku Ditjenbun (2019) menyebut bahan aktif sihalotrin, sipermetrin, klorpirifos, fipronil, dan betasiflutrin; pakai hanya produk yang masih terdaftar untuk kakao, sesuai label."]
  },
- p:['Bakar, S.B. (2020). Infestations of two major pests of cocoa, Conopomorpha cramerella and Helopeltis theivora. Pelita Perkebunan 35(3): 186–192. https://doi.org/10.22302/iccri.jur.pelitaperkebunan.v35i3.359','ACIAR (2019). Basic research on the cocoa pod borer in Papua New Guinea. Final report HORT/2018/114. https://www.aciar.gov.au/project/hort-2018-114','Pacific Pests, Pathogens & Weeds. Cocoa pod borer (175). https://apps.lucidcentral.org/ppp_v9/pdf/web_full/cocoa_pod_borer_175.pdf']
+ p:["Bakar, S.B. (2020). Infestations of two major pests of cocoa, Conopomorpha cramerella and Helopeltis theivora. Pelita Perkebunan 35(3): 186–192. https://doi.org/10.22302/iccri.jur.pelitaperkebunan.v35i3.359", "ACIAR (2019). Basic research on the cocoa pod borer in Papua New Guinea. Final report HORT/2018/114. https://www.aciar.gov.au/project/hort-2018-114", "Pacific Pests, Pathogens & Weeds. Cocoa pod borer (175). https://apps.lucidcentral.org/ppp_v9/pdf/web_full/cocoa_pod_borer_175.pdf", "Maryani, Y. & Daniati, C. (peny.); Samsudin & Arsiah (ed.) (2019). Buku Saku Hama dan Penyakit Tanaman Kakao. Direktorat Perlindungan Perkebunan, Direktorat Jenderal Perkebunan, Kementerian Pertanian. https://repository.pertanian.go.id/bitstream/handle/123456789/9785/Buku%20saku%20hama%20dan%20penyakit%20kakao.pdf"]
 },
 {
  id:'helopeltis', n:'Kepik penghisap buah kakao', en:'Cocoa mirid / tea mosquito bug', s:'Helopeltis spp.', a:'', gbif:'Helopeltis', o:'Hemiptera', f:'Miridae', g:'SERANGGA', t:'pengisap', kom:['Kakao','Teh','Jambu mete','Kina','Lada'], peran:'Hama',
  u:B+'kepik-penghisap-buah-kakao-helopeltis.html',
  r:'Kepik mengisap buah muda dan pucuk sehingga timbul bercak hitam dan buah cacat. Spesies di Indonesia antara lain H. bradyi, H. antonii, dan H. theivora.',
  c:{
-  pan:['Pantau bercak pada buah muda secara rutin.'],
-  kul:['Pemangkasan tajuk dan pengaturan naungan.'],
-  fis:['Sanitasi buah yang terserang berat dan inang alternatif di sekitar kebun.'],
-  hay:['Semut hitam Dolichoderus thoracicus dan semut rangrang Oecophylla smaragdina; cendawan Beauveria bassiana; kurangi penyemprotan berspektrum luas.'],
-  var:['Klon kakao yang lebih tahan; ketahanan klon terhadap H. theivora berbeda-beda.'],
-  kim:['Hanya bila serangan di atas ambang, dengan pergiliran golongan IRAC.']
+  pan:["Pantau bercak pada buah muda secara rutin.", "Data luar negeri: ambang ekonomi H. theivora pada teh di Bangladesh adalah serangan 5% (Indriati & Soesanthy 2014)."],
+  kul:["Pemangkasan tajuk dan pengaturan naungan.", "Pada teh: pemetikan, pemangkasan, pengaturan naungan, dan pembersihan gulma inang (Indriati & Soesanthy 2014)."],
+  fis:["Sanitasi buah yang terserang berat dan inang alternatif di sekitar kebun."],
+  hay:["Semut hitam Dolichoderus thoracicus dan semut rangrang Oecophylla smaragdina; cendawan Beauveria bassiana; kurangi penyemprotan berspektrum luas.", "Kakao: Beauveria bassiana 1–1,5 kg biakan padat/ha atau 50–100 g spora/ha dengan volume semprot 500 l/ha; sarang semut hitam; infus akar MS APH (Ditjenbun 2019).", "Teh: parasitoid telur dan nimfa, belalang sembah, B. bassiana, dan Lecanicillium lecanii (Indriati & Soesanthy 2014)."],
+  var:["Klon kakao yang lebih tahan; ketahanan klon terhadap H. theivora berbeda-beda."],
+  kim:["Hanya bila serangan di atas ambang, dengan pergiliran golongan IRAC.", "Insektisida nabati dari mimba, tembakau, babadotan, atau sirsak (Ditjenbun 2019).", "Pada serangan berat di kakao, buku saku Ditjenbun (2019) menyebut sipermetrin, BPMC, dan MIPC sebagai pilihan terakhir; pakai hanya produk yang masih terdaftar untuk komoditas tersebut."]
  },
- p:['Buchory, G.N. et al. (2024). Menilik Helopeltis spp. hama penting komoditas perkebunan di Indonesia. Agriprima 8(2): 175–193. https://doi.org/10.25047/agriprima.v8i2.664','Melina, S. et al. (2016). Confirmation that Helopeltis species attacking cacao in Yogyakarta is H. bradyi. Jurnal Entomologi Indonesia 13(1). https://doi.org/10.5994/jei.13.1.9','Busniah, M. et al. (2025). Helopeltis theivora dynamics and damage on cocoa clones. Biodiversitas 26(10). https://doi.org/10.13057/biodiv/d261026']
+ p:["Buchory, G.N. et al. (2024). Menilik Helopeltis spp. hama penting komoditas perkebunan di Indonesia. Agriprima 8(2): 175–193. https://doi.org/10.25047/agriprima.v8i2.664", "Melina, S. et al. (2016). Confirmation that Helopeltis species attacking cacao in Yogyakarta is H. bradyi. Jurnal Entomologi Indonesia 13(1). https://doi.org/10.5994/jei.13.1.9", "Busniah, M. et al. (2025). Helopeltis theivora dynamics and damage on cocoa clones. Biodiversitas 26(10). https://doi.org/10.13057/biodiv/d261026", "Maryani, Y. & Daniati, C. (peny.); Samsudin & Arsiah (ed.) (2019). Buku Saku Hama dan Penyakit Tanaman Kakao. Direktorat Perlindungan Perkebunan, Direktorat Jenderal Perkebunan, Kementerian Pertanian. https://repository.pertanian.go.id/bitstream/handle/123456789/9785/Buku%20saku%20hama%20dan%20penyakit%20kakao.pdf", "Indriati, G. & Soesanthy, F. (2014). Hama Helopeltis spp. dan teknik pengendaliannya pada pertanaman teh (Camellia sinensis). SIRINOV 2(3): 189–198. Balai Penelitian Tanaman Industri dan Penyegar. https://repository.pertanian.go.id/bitstreams/be6e384e-0902-4dd9-ab13-f77684872aff/download"]
 },
 {
  id:'coptotermes-curvignathus', n:'Rayap tanah kelapa sawit', en:'Subterranean termite', s:'Coptotermes curvignathus', a:'Holmgren, 1913', o:'Blattodea', f:'Rhinotermitidae', g:'SERANGGA', t:'pemakan kayu', kom:['Kelapa sawit','Karet','Tanaman berkayu'], peran:'Hama',
