@@ -69,6 +69,34 @@ ${lain.length ? `<section class="sec"><h2>Hama lain pada komoditas yang sama</h2
   return kerangka({ judul, desk, kanon, isi, jsonld });
 }
 
+
+function halamanOptk(o, D) {
+  const kanon = `${SITE}optk/${o.i}/`;
+  const nama = o.xn || (o.u ? o.u.split(',')[0] : o.n);
+  const sci = o.n.split(' ').slice(0, 2).join(' ');
+  const judul = `${nama} (${sci}), OPTK ${o.k}: cara pengendalian | Informasi Serangga`;
+  const desk = potong(`${nama} (${sci}) adalah OPTK ${o.k} menurut Kep. Kepala Barantin 571/2025${o.d ? ', tercatat di ' + o.d : ''}. Anjuran pengendalian khusus spesies dan prinsip karantina.`, 158);
+  const sec = (c) => KAT.filter(([k]) => c[k] && c[k].length).map(([k, l]) => `<section class="sec"><h3>${l}</h3><ul>${c[k].map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>`).join('\n');
+  const gc = Object.assign({}, D.gol[o.g] || {}); gc.reg = [D.gol._kat[o.k]].concat(gc.reg || []);
+  const isi = `<article>
+<span class="tag ${o.k.toLowerCase()}">OPTK ${o.k}</span><span class="tag">${esc(o.g.toLowerCase())}</span>
+<h1>${esc(nama)}</h1><p class="sci"><i>${esc(o.n)}</i></p><p class="meta">${esc(o.t)}${o.u ? ' · ' + esc(o.u) : ''}</p>
+${o.xr ? `<p class="lead">${esc(o.xr)}</p>` : ''}
+<dl class="kv"><dt>Inang</dt><dd>${esc(o.h || '–')}</dd><dt>Media pembawa</dt><dd>${esc(o.m || '–')}</dd>${o.d ? `<dt>Sebaran di Indonesia</dt><dd>${esc(o.d)}</dd>` : ''}</dl>
+<div class="links"><a href="${HUB}#optk-${o.i}">Buka di pencarian interaktif dan peta</a><a href="${BLOG}p/basis-data-optk.html">Basis Data OPTK</a></div>
+<h2>Anjuran khusus spesies ini</h2>
+${sec(o.x)}
+<section class="sec"><h3>Rujukan</h3><ol class="refs">${o.xp.map(r => `<li>${esc(r).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1">$1</a>')}</li>`).join('')}</ol></section>
+<h2>Prinsip umum golongan ${esc(o.g.toLowerCase())}</h2>
+<p class="warn">Butir di bawah berlaku umum untuk golongan ini. Untuk tindakan karantina resmi, rujuk Badan Karantina Indonesia.</p>
+${sec(gc)}
+<p class="small">Daftar OPTK: Keputusan Kepala Badan Karantina Indonesia No. 571 Tahun 2025. Disusun oleh Choirul Mahdianto untuk Informasi Serangga.</p>
+</article>`;
+  return kerangka({ judul, desk, kanon, isi, jsonld: {
+    '@context': 'https://schema.org', '@type': 'Article', headline: `${nama} (${sci}): cara pengendalian`, inLanguage: 'id', description: desk, url: kanon,
+    author: { '@type': 'Person', name: 'Choirul Mahdianto' }, about: { '@type': 'Taxon', name: sci }, citation: o.xp } });
+}
+
 module.exports = function bangunStatis(D, OUT) {
   const url = [];
   D._kh = {}; for (const h of D.hama) for (const k of h.kom) D._kh[k] = (D._kh[k] || 0) + 1;
@@ -76,6 +104,12 @@ module.exports = function bangunStatis(D, OUT) {
     fs.mkdirSync(`${OUT}/hama/${h.id}`, { recursive: true });
     fs.writeFileSync(`${OUT}/hama/${h.id}/index.html`, halamanHama(h, D));
     url.push(`${SITE}hama/${h.id}/`);
+  }
+  const optkX = D.optk.filter(o => o.x);
+  for (const o of optkX) {
+    fs.mkdirSync(`${OUT}/optk/${o.i}`, { recursive: true });
+    fs.writeFileSync(`${OUT}/optk/${o.i}/index.html`, halamanOptk(o, D));
+    url.push(`${SITE}optk/${o.i}/`);
   }
   // Indeks per komoditas
   const perKom = {};
@@ -101,6 +135,7 @@ module.exports = function bangunStatis(D, OUT) {
     kanon: `${SITE}hama/`,
     isi: `<h1>Daftar hama utama</h1><p class="lead">${semua.length} profil hama dengan cara pengendalian per kategori dan rujukan ilmiah. Untuk pencarian, saringan, dan peta, buka <a href="${HUB}">Pengendalian Hama</a>.</p>
 <h2>Menurut komoditas</h2><ul class="idx">${kom.map(k => `<li><a href="/komoditas/${slugKom(k)}/">${esc(k)}</a> (${perKom[k].length})</li>`).join('')}</ul>
+${optkX.length ? `<h2>OPTK dengan anjuran khusus</h2><ul class=\"idx\">${optkX.map(o => `<li><a href=\"/optk/${o.i}/\">${esc(o.xn)}</a> (<i>${esc(o.n.split(' ').slice(0, 2).join(' '))}</i>), OPTK ${o.k}</li>`).join('')}</ul>` : ''}
 <h2>Semua hama</h2><ul class="idx">${semua.map(x => `<li><a href="/hama/${x.id}/">${esc(x.n)}</a> (<i>${esc(x.s)}</i>)</li>`).join('')}</ul>`
   }));
   url.unshift(`${SITE}hama/`);

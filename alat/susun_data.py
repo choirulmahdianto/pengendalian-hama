@@ -29,6 +29,7 @@ for h in hama:
   h['gq']=key or h['s']
   if h['s'] in peta: h['pt']=peta[h['s']]
 # OPTK
+khusus={k['i']:k for k in json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require("'+R+'/data/optk-khusus.js")))']))}
 d=[]
 for i in range(1,6): d+=json.load(open(f'{OPTK}/data/optk-{i}.json'))
 def syn(raw,nm):
@@ -42,6 +43,9 @@ for x in d:
   if x['id_sb']: o['d']=x['id_sb']
   if x['k']=='A2' and 'ID' not in o['c']: o['c']+='ID'
   if link: o['p']=link[0]
+  if x['id'] in khusus:
+    k=khusus[x['id']]; o['x']=k['c']; o['xp']=k['p']; o['xn']=k['n']
+    if k.get('r'): o['xr']=k['r']
   optk.append(o)
 # kamus
 K=json.load(open(KAMUS+'/data/istilah.json'))

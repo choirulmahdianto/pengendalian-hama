@@ -25,7 +25,7 @@ function prep(){
       t:{nm:norm([h.n,h.en,h.s,h.f,h.o].join(' ')),host:norm(h.kom.join(' ')),ctl:norm(ctl+' '+h.r),med:'',dist:norm([...(h.gb?Object.keys(h.gb.c):[])].map(c=>D.cn[c]).join(' '))}})}
   for(const o of D.optk){const gc=D.gol[o.g]||{};const cc=new Set(o.c.match(/../g)||[]);
     items.push({id:'optk-'+o.i,type:o.k,g:o.g,name:o.u?o.u.split(',')[0]:o.n,sci:o.n,o,cc,cats:['reg',...Object.keys(gc).filter(k=>k!=='reg')],
-      t:{nm:norm([o.n,o.u,o.y,o.t].join(' ')),host:norm(o.h),ctl:norm(Object.values(gc).flat().join(' ')),med:norm(o.m),dist:norm(o.s+' '+(o.d||'')+' '+[...cc].map(c=>D.cn[c]).join(' '))}})}
+      t:{nm:norm([o.n,o.u,o.y,o.t].join(' ')),host:norm(o.h),ctl:norm(Object.values(gc).flat().concat(o.x?Object.values(o.x).flat():[]).join(' ')),med:norm(o.m),dist:norm(o.s+' '+(o.d||'')+' '+[...cc].map(c=>D.cn[c]).join(' '))}})}
   for(const it of items)it.t.all=Object.values(it.t).join(' ');
   const g=D.gl.slice().sort((a,b)=>b[0].length-a[0].length);
   for(const x of g)glMap[x[0].toLowerCase()]=x;
@@ -176,7 +176,8 @@ function renderO(o){
   <div class="mapbox" id="ph-dm">${mapSvg('dms')}</div>
   <p class="small">Negara yang disebut dalam daftar OPTK sebagai daerah sebar. <span id="ph-off"></span></p>
   </div></div>
-  <p class="warn">Prinsip pengendalian di bawah ini berlaku umum untuk golongan ${esc(o.g.toLowerCase())}, bukan rekomendasi khusus spesies ini. Untuk tindakan karantina resmi, rujuk Badan Karantina Indonesia.</p>
+  ${o.x?`<div class="sec"><h3>Anjuran khusus ${o.xn?esc(o.xn.toLowerCase()):'spesies ini'}</h3>${o.xr?`<p class="lead">${link(o.xr,used)}</p>`:''}</div><div>${secs(o.x,used)}</div><div class="sec"><h3>Rujukan anjuran khusus</h3><ol class="refs">${o.xp.map(r=>`<li>${esc(r).replace(/(https:\/\/[^\s<]+)/g,'<a href="$1">$1</a>')}</li>`).join('')}</ol></div>`:''}
+  <p class="warn">Prinsip pengendalian di bawah ini berlaku umum untuk golongan ${esc(o.g.toLowerCase())}${o.x?', melengkapi anjuran khusus di atas':', bukan rekomendasi khusus spesies ini'}. Untuk tindakan karantina resmi, rujuk Badan Karantina Indonesia.</p>
   ${tabs(KAT.map(x=>x[0]).filter(k=>c[k]))}
   <div id="ph-secs">${secs(c,used,extra)}</div>`;
 }
