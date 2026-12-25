@@ -21,7 +21,7 @@ for line in open(R+'/data/gbif.txt'):
   if not line: continue
   n,t,cc=line.split('|')
   gb[n]={'t':int(t),'c':{a:int(b) for a,b in (x.split(':') for x in cc.split(',') if x)}}
-alias={'Leptocorisa oratorius':'Leptocorisa oratoria','Helopeltis spp.':'Helopeltis'}
+alias={'Leptocorisa oratorius':'Leptocorisa oratoria','Helopeltis spp.':'Helopeltis','Nothopeus spp.':'Nothopeus'}
 for h in hama:
   key=h['s'] if h['s'] in gb else alias.get(h['s'])
   if key not in gb: print('no gbif',h['s'])
