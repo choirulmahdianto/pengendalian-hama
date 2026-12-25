@@ -44,4 +44,6 @@ fs.writeFileSync(OUT + '/index.html', `<!DOCTYPE html>
 </head><body><main><p class="top"><a href="https://www.informasiserangga.com/">Informasi Serangga</a> · <a href="https://www.informasiserangga.com/p/pengendalian-hama-dunia.html">Buka di blog</a></p>
 ${markup.replace('data-sumber="' + SITE + '"', 'data-sumber="/"')}</main><script src="assets/pengendalian.js"></script></body></html>
 `);
+const nStatis = require('./src/statis.js')(D, OUT);
+console.log(`Halaman statis: ${nStatis}`);
 console.log(`OK: ${D.hama.length} profil hama, ${D.optk.length} OPTK, ${D.gl.length} istilah kamus`);
